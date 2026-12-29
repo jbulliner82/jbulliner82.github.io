@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The display is the lesson</title>
+<meta name="description" content="A retail work sample for consumer AI hardware: a demo-station standard, a store-team setup card, a store-walk tally and a 90-day pilot plan. By Joseph Bulliner.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: a planogram sheet. One column, spec labels in mono, floor-tape yellow marks the one place to start. */
+:root{--paper:#eef1f4;--panel:#ffffff;--ink:#14202b;--muted:#51606e;--line:#c4ccd4;--tape:#f2c200;--tape-ink:#14202b;--blue:#1f5fd0;
+--display:"Barlow Condensed","Arial Narrow",Arial,sans-serif;--body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--paper:#0f161d;--panel:#18222c;--ink:#e8edf2;--muted:#9aa8b5;--line:#33414e;--tape:#f2c200;--tape-ink:#14202b;--blue:#7fb0ff}}
+:root[data-theme="dark"]{color-scheme:dark;--paper:#0f161d;--panel:#18222c;--ink:#e8edf2;--muted:#9aa8b5;--line:#33414e;--tape:#f2c200;--tape-ink:#14202b;--blue:#7fb0ff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.55 var(--body)}
+h1,h2,h3{font-family:var(--display);font-weight:700;line-height:1.02;margin:0;text-wrap:balance;letter-spacing:.005em}
+h2{font-size:clamp(34px,5vw,48px);text-transform:uppercase}
+h3{font-size:24px;text-transform:uppercase;letter-spacing:.02em}
+p{margin:0;max-width:65ch}
+a{color:inherit;text-underline-offset:3px}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+.label{font:500 12px/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.sheet{background:var(--panel);border:1px solid var(--line);border-radius:4px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body data-role="merchant">
+
+<style>
+.top{border-bottom:1px solid var(--line);background:var(--paper)}
+.top .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;padding-top:14px;padding-bottom:14px}
+.who{font:600 15px/1.2 var(--body)}
+.switch{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.switch a{font:500 13px/1 var(--mono);text-decoration:none;padding:9px 12px;border:1px solid var(--ink);border-radius:3px}
+body[data-role="merchant"] .switch a[href="#merchant"],body[data-role="channel"] .switch a[href="#channel"]{background:var(--ink);color:var(--paper)}
+.hero{padding:56px 0 40px}
+.hero .wrap{display:grid;gap:22px}
+.hero h1{font-size:clamp(52px,11vw,128px);text-transform:uppercase;line-height:.95}
+.hero h1 span{display:inline-block;background:var(--tape);color:var(--tape-ink);padding:.04em .12em 0;margin-top:.06em;line-height:1}
+.hero .lede{font-size:20px;line-height:1.5}
+.note{font:400 13px/1.5 var(--mono);color:var(--muted);border-left:4px solid var(--tape);padding-left:12px;max-width:72ch}
+</style>
+<header class="top">
+  <div class="wrap">
+    <div class="who">Joseph Bulliner <span class="label" style="margin-left:8px">Independent work sample · December 2026</span></div>
+    <nav class="switch" aria-label="Choose a view">
+      <span class="label">Read as</span>
+      <a href="#merchant" id="view-merchant">Visual Merchant</a>
+      <a href="#channel" id="view-channel">Channel Lead</a>
+    </nav>
+  </div>
+</header>
+<section class="hero">
+  <div class="wrap">
+    <div class="label" id="hero-role">Prepared for the Visual Merchant, Hardware role</div>
+    <h1>The display<br><span>is the lesson.</span></h1>
+    <p class="lede" id="hero-lede">Nobody has shopped for an AI device before, so the store has to teach it. This page holds six working tools that show how I would do that: a demo-station standard that adapts to the footprint, a setup card and a five-minute lesson written for store teams, a back-door test for the fixture kit, a store-walk tally, and a plan for the first 90 days.</p>
+    <p class="note">These are proposals, not past client work. This page is not affiliated with or endorsed by OpenAI, and nothing here assumes what the product is or how it works.</p>
+  </div>
+</section>
+
+<style>
+main{display:flex;flex-direction:column;gap:72px;padding-bottom:72px}
+main>section{order:9}
+#steps{order:1}#station{order:2}#card{order:3}#tally{order:4}#plan{order:5}#about{order:6}
+body[data-role="channel"] #plan{order:2}
+body[data-role="channel"] #tally{order:3}
+body[data-role="channel"] #station{order:4}
+body[data-role="channel"] #card{order:5}
+.head{display:grid;gap:10px;margin-bottom:24px}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:0;border:1px solid var(--ink);border-radius:4px;overflow:hidden;background:var(--panel)}
+.steps li{list-style:none;padding:16px 16px 18px;border-left:1px solid var(--line);display:grid;gap:6px;align-content:start}
+.steps li:first-child{border-left:0}
+.steps b{font:700 26px/1 var(--display);text-transform:uppercase}
+.steps .n,.dot{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--ink);color:var(--paper);font:500 12px/1 var(--mono)}
+.steps span.t{font-size:15px;line-height:1.4;color:var(--muted)}
+@media (max-width:760px){.steps{grid-template-columns:1fr}.steps li{border-left:0;border-top:1px solid var(--line)}.steps li:first-child{border-top:0}}
+</style>
+<main class="wrap">
+
+<section id="steps">
+  <div class="head">
+    <div class="label">The idea behind everything below</div>
+    <h2>A customer learns a new product in five steps</h2>
+    <p>My master's degree is in Instructional Technology, which is the study of how to teach something unfamiliar. A customer who gets stuck at any one of these steps leaves at that step. Each tool on this page exists to find or fix one of those five drop-offs.</p>
+  </div>
+  <ol class="steps" style="margin:0;padding:0">
+    <li><span class="n">1</span><b>Notice</b><span class="t">They see it from the aisle and can tell what kind of thing it is.</span></li>
+    <li><span class="n">2</span><b>Understand</b><span class="t">One sentence tells them what it does for them.</span></li>
+    <li><span class="n">3</span><b>Try</b><span class="t">There is one obvious first thing to do.</span></li>
+    <li><span class="n">4</span><b>Result</b><span class="t">The device does something, and they know what just happened.</span></li>
+    <li><span class="n">5</span><b>Next step</b><span class="t">They know how to buy it or where to learn more.</span></li>
+  </ol>
+</section>
+
+<style>
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg button{background:var(--panel);border:1px solid var(--ink);border-radius:3px;padding:10px 14px;font:500 14px/1.1 var(--mono);cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.station{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:0;margin-top:14px}
+.station .draw{padding:12px;border-right:1px solid var(--line);overflow-x:auto}
+.station svg{display:block;width:100%;min-width:520px;height:auto}
+.station .side{padding:20px;display:grid;gap:18px;align-content:start}
+.legend{margin:0;padding:0;display:grid;gap:8px}
+.legend li{list-style:none;display:grid;grid-template-columns:24px 1fr;gap:10px;font-size:15px;line-height:1.4}
+.spec{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line)}
+.spec div{padding:12px 16px;border-left:1px solid var(--line);display:grid;gap:4px}
+.spec div:first-child{border-left:0}
+.spec b{font:500 15px/1.3 var(--mono);font-variant-numeric:tabular-nums}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:20px}
+.two ul{margin:8px 0 0;padding-left:18px;display:grid;gap:6px;font-size:15.5px;line-height:1.45}
+.fine{font:400 12.5px/1.5 var(--mono);color:var(--muted);margin-top:14px;max-width:90ch}
+@media (max-width:820px){.station{grid-template-columns:1fr}.station .draw{border-right:0;border-bottom:1px solid var(--line)}.spec{grid-template-columns:1fr 1fr}.spec div:nth-child(3){border-left:0}.spec div:nth-child(n+3){border-top:1px solid var(--line)}.two{grid-template-columns:1fr}}
+</style>
+<section id="station">
+  <div class="head">
+    <div class="label">Tool · serves steps 1 to 5 · Visual merchandising</div>
+    <h2>One demo station, three footprints</h2>
+    <p>A standard has to survive the move from a brand's own space to a partner's endcap to a single shelf bay. This drawing shows what I would hold fixed across all three and what I would let change. Pick a footprint to see the layout.</p>
+  </div>
+  <div class="seg" role="group" aria-label="Footprint">
+    <button type="button" id="fp-table" data-fp="table" aria-pressed="true">Owned space · 8 ft table</button>
+    <button type="button" id="fp-endcap" data-fp="endcap" aria-pressed="false">Partner endcap · 4 ft</button>
+    <button type="button" id="fp-bay" data-fp="bay" aria-pressed="false">Partner shelf bay · 2 ft</button>
+  </div>
+  <div class="sheet station">
+    <div class="draw"><svg id="plan-svg" viewBox="0 0 680 476" role="img" aria-labelledby="plan-title"><title id="plan-title">Top-down plan of the demo station</title></svg></div>
+    <div class="side">
+      <div class="label" id="fp-name">Owned space · 8 ft table</div>
+      <ol class="legend" id="legend"></ol>
+    </div>
+    <div class="spec" style="grid-column:1/-1" id="spec"></div>
+  </div>
+  <div class="two">
+    <div>
+      <h3>Stays the same everywhere</h3>
+      <ul>
+        <li>The order of the story, read left to right: headline, what it does, the first try, what just happened, the next step.</li>
+        <li>One yellow start marker, always on the first device.</li>
+        <li>Everything a customer operates sits between 15 and 48 inches above the floor.</li>
+        <li>A 30 by 48 inch clear floor space in front of the start, on a route at least 36 inches wide.</li>
+        <li>Every claim on a sign matches the approved product copy word for word.</li>
+        <li>A defined ready state, so anyone can tell at a glance whether the station is set for the next customer.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Changes with this footprint</h3>
+      <ul id="flex"></ul>
+    </div>
+  </div>
+  <p class="fine">Plan view, drawn to one scale across all three footprints. Reach range, clear floor space and route width follow the 2010 ADA Standards, sections 308.2.1, 305.3 and 403.5.1. Fixture sizes are working assumptions to be replaced with real ones.</p>
+</section>
+
+<style>
+.card-wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}
+.card{padding:20px;display:grid;gap:14px}
+.card .bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.checks{margin:0;padding:0;display:grid;gap:0}
+.checks li{list-style:none;border-top:1px solid var(--line)}
+.checks label{display:grid;grid-template-columns:22px 1fr;gap:12px;padding:11px 0;cursor:pointer;font-size:16px;line-height:1.4}
+.checks input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--ink)}
+.checks input:checked+span{color:var(--muted);text-decoration:line-through}
+.count{font:500 13px/1 var(--mono);font-variant-numeric:tabular-nums;background:var(--tape);color:var(--tape-ink);padding:6px 8px;border-radius:3px}
+.fails{width:100%;border-collapse:collapse;font-size:15px;line-height:1.4}
+.fails th{font:500 12px/1.3 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);text-align:left;padding:0 10px 8px 0}
+.fails td{vertical-align:top;padding:10px 10px 10px 0;border-top:1px solid var(--line)}
+.fails td:first-child{font-weight:600;width:34%}
+.rules{margin:0;padding-left:18px;display:grid;gap:6px;font-size:15.5px}
+@media (max-width:820px){.card-wrap{grid-template-columns:1fr}}
+</style>
+<section id="card">
+  <div class="head">
+    <div class="label">Tool · keeps steps 3 and 4 working · Store teams</div>
+    <h2>The setup and reset card</h2>
+    <p>For nine years I worked at the Postal Service, Canadian National Railroad and UPS, in jobs run by inspections and written procedures. I have been the person who carries out instructions that someone else wrote. This is the card I would want taped inside the fixture. Tick through it to try it.</p>
+  </div>
+  <div class="card-wrap">
+    <div class="sheet card">
+      <div class="bar">
+        <div class="seg" role="group" aria-label="Time of day">
+          <button type="button" id="tab-open" data-tab="open" aria-pressed="true">Open · 5 min</button>
+          <button type="button" id="tab-hour" data-tab="hour" aria-pressed="false">Every hour · 1 min</button>
+          <button type="button" id="tab-close" data-tab="close" aria-pressed="false">Close · 5 min</button>
+        </div>
+        <span class="count" id="tick-count">0 of 6</span>
+      </div>
+      <ul class="checks" id="checks"></ul>
+    </div>
+    <div class="sheet card">
+      <h3>If something fails</h3>
+      <div style="overflow-x:auto"><table class="fails">
+        <thead><tr><th>What happened</th><th>Do this now</th><th>Then</th></tr></thead>
+        <tbody>
+          <tr><td>A device will not respond</td><td>Swap in the spare, or cover it with the Back Shortly card. Never leave a dead device on show.</td><td>Log it and restart it as the fixture card shows.</td></tr>
+          <tr><td>The connection drops</td><td>Switch the station to its offline demo.</td><td>Tell the store lead and log the time.</td></tr>
+          <tr><td>The store is too loud for the demo</td><td>Guide the customer to the try that uses touch or text.</td><td>Note the hour. It tells us where the station should sit.</td></tr>
+          <tr><td>A sign is damaged or out of date</td><td>Take it down. A missing sign beats a wrong one.</td><td>Order a replacement by its code.</td></tr>
+          <tr><td>A customer asks something you cannot answer</td><td>Say so, and point to the next-step card.</td><td>Write the question down. It shapes the next story card.</td></tr>
+        </tbody>
+      </table></div>
+      <div>
+        <div class="label" style="margin-bottom:8px">How the card is written</div>
+        <ul class="rules">
+          <li>Every line is one action with a result you can see.</li>
+          <li>Nothing needs a tool the store does not already have.</li>
+          <li>The lines run in the order you walk the station.</li>
+          <li>It fits on one card, because a binder stays in the back room.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.tally{padding:20px;display:grid;gap:18px}
+.tally .bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.pill{font:500 12px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;border:1px dashed var(--muted);color:var(--muted);padding:6px 8px;border-radius:3px}
+.rows{display:grid;gap:10px}
+.row{display:grid;grid-template-columns:minmax(150px,220px) 124px minmax(0,1fr) 52px;gap:14px;align-items:center}
+.row .nm{display:grid;gap:2px}
+.row .nm b{font-weight:600;font-size:16px}
+.row .nm small{font-size:12.5px;line-height:1.3;color:var(--muted)}
+.step{display:grid;grid-template-columns:36px 1fr 36px;align-items:center;border:1px solid var(--ink);border-radius:3px;overflow:hidden}
+.step button{background:var(--panel);border:0;height:36px;font:500 18px/1 var(--mono);cursor:pointer}
+.step button:disabled{opacity:.3;cursor:default}
+.step output{text-align:center;font:500 16px/1 var(--mono);font-variant-numeric:tabular-nums}
+.track{height:22px;background:var(--paper);border:1px solid var(--line);border-radius:2px;overflow:hidden}
+.fill{height:100%;background:var(--ink);width:0}
+.row.leak .fill{background:var(--tape)}
+.row.leak .nm b::after{content:"biggest drop";font:500 11px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;background:var(--tape);color:var(--tape-ink);padding:3px 5px;border-radius:2px;margin-left:6px;white-space:nowrap}
+.pct{font:500 14px/1 var(--mono);font-variant-numeric:tabular-nums;text-align:right}
+.diag{border-left:4px solid var(--tape);padding:4px 0 4px 14px;display:grid;gap:4px}
+.diag b{font:700 24px/1.05 var(--display);text-transform:uppercase}
+.linkbtn{background:none;border:1px solid var(--ink);border-radius:3px;padding:8px 12px;font:500 13px/1 var(--mono);cursor:pointer}
+@media (max-width:720px){.row{grid-template-columns:1fr 124px}.row .track{grid-column:1/2}.row .pct{grid-column:2/3}}
+</style>
+<section id="tally">
+  <div class="head">
+    <div class="label">Tool · finds the weak step · Measurement</div>
+    <h2>The store-walk tally</h2>
+    <p>Stand where you can see the station for half an hour and count. The tally shows which of the five steps is losing the most people, and what to fix first. Use the plus and minus buttons to try it with your own counts.</p>
+  </div>
+  <div class="sheet tally">
+    <div class="bar">
+      <span class="pill" id="example-pill">Example numbers, not real data</span>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button type="button" class="linkbtn" id="tally-example">Load example</button>
+        <button type="button" class="linkbtn" id="tally-reset">Clear counts</button>
+      </div>
+    </div>
+    <div class="rows" id="rows"></div>
+    <div class="diag" aria-live="polite"><b id="diag-title"></b><p id="diag-text"></p></div>
+  </div>
+</section>
+
+<style>
+.phases{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--ink);border-radius:4px;overflow:hidden;background:var(--panel)}
+.phase{padding:20px;border-left:1px solid var(--line);display:grid;gap:12px;align-content:start}
+.phase:first-child{border-left:0}
+.phase .days{font:500 13px/1 var(--mono);letter-spacing:.06em}
+.phase ul{margin:0;padding-left:18px;display:grid;gap:6px;font-size:15.5px;line-height:1.45}
+.gate{margin-top:auto;border-top:1px dashed var(--muted);padding-top:10px;font-size:14.5px;line-height:1.4}
+.gate b{font:500 11px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;background:var(--tape);color:var(--tape-ink);padding:3px 5px;border-radius:2px;margin-right:6px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:20px}
+.pair .sheet{padding:20px;display:grid;gap:8px;align-content:start}
+.dec{width:100%;border-collapse:collapse;font-size:15px;line-height:1.4;min-width:640px}
+.dec th{font:500 12px/1.3 var(--mono);letter-spacing:.06em;text-transform:uppercase;text-align:left;padding:12px 14px;border-bottom:1px solid var(--ink)}
+.dec td{padding:12px 14px;border-top:1px solid var(--line);vertical-align:top}
+.dec td:first-child{font-weight:600;width:28%}
+.ready{margin:8px 0 0;padding-left:18px;display:grid;gap:6px;font-size:15.5px;line-height:1.45}
+@media (max-width:820px){.phases{grid-template-columns:1fr}.phase{border-left:0;border-top:1px solid var(--line)}.phase:first-child{border-top:0}.pair{grid-template-columns:1fr}}
+</style>
+<section id="plan">
+  <div class="head">
+    <div class="label">Tool · decides what to pilot, fund and scale · Channel strategy</div>
+    <h2>The first 90 days</h2>
+    <p>A new retail function should earn each expansion with evidence from the floor. This is how I would sequence the first three months: learn, pilot small, then decide in writing.</p>
+  </div>
+  <div class="phases">
+    <div class="phase">
+      <div class="days">DAYS 1 TO 30</div><h3>Learn the floor</h3>
+      <ul>
+        <li>Walk stores where comparable products are sold, tally in hand.</li>
+        <li>Sit with Sales, Sales Operations, Design, Creative, Engineering, IT, Commerce and Operations to learn what is decided and what is open.</li>
+        <li>Write what an owned space is for and what partner retail is for.</li>
+        <li>Draft the demo-station standard and the launch-readiness checklist.</li>
+      </ul>
+      <div class="gate"><b>Gate</b>A one-page statement of what each channel does for customers, agreed with Product Marketing and Sales.</div>
+    </div>
+    <div class="phase">
+      <div class="days">DAYS 31 TO 60</div><h3>Pilot small</h3>
+      <ul>
+        <li>Run a small number of pilots. Each one answers a single question.</li>
+        <li>Write the decision rule for each pilot before it starts.</li>
+        <li>Train each pilot store team with the setup card and a short hands-on session.</li>
+        <li>Tally every pilot station weekly and collect what store teams report.</li>
+      </ul>
+      <div class="gate"><b>Gate</b>Every pilot has a written question, a measure and a decision rule.</div>
+    </div>
+    <div class="phase">
+      <div class="days">DAYS 61 TO 90</div><h3>Decide in writing</h3>
+      <ul>
+        <li>Call each pilot: scale it, fix it or stop it.</li>
+        <li>Publish version one of the partner playbook and the associate training.</li>
+        <li>Tie the next budget request to what the pilots showed.</li>
+        <li>Set the plan for the following two quarters.</li>
+      </ul>
+      <div class="gate"><b>Gate</b>A decision on every pilot, with the evidence attached.</div>
+    </div>
+  </div>
+  <div class="pair">
+    <div class="sheet"><div class="label">Owned space</div><h3>Where the full lesson happens</h3><p>Staffed and unhurried, with room for all five steps. It sets the standard, and new displays are tested here before they go anywhere else.</p></div>
+    <div class="sheet"><div class="label">Partner retail</div><h3>Where most people meet the product</h3><p>Often unstaffed, so the fixture has to teach by itself. It gets a simpler version of the standard that has already been tested in an owned space.</p></div>
+  </div>
+  <div class="sheet" style="margin-top:20px;overflow-x:auto">
+    <table class="dec">
+      <thead><tr><th>Signal from the pilot</th><th>Scale it</th><th>Fix it</th><th>Stop it</th></tr></thead>
+      <tbody>
+        <tr><td>Customers can say what the product does after the demo</td><td>Most can.</td><td>Some can. Rewrite the story card and test again.</td><td>Few can after two rewrites.</td></tr>
+        <tr><td>The demo works when a customer tries it</td><td>Nearly every time.</td><td>It fails for a known reason we can fix.</td><td>It fails for reasons the store cannot control.</td></tr>
+        <tr><td>Store teams keep the station to standard</td><td>Resets hold without visits.</td><td>Resets hold only with support. Simplify the card.</td><td>Resets do not hold.</td></tr>
+        <tr><td>Sales impact, measured with Analytics and Sales</td><td>They see a lift.</td><td>The picture is unclear. Extend the pilot.</td><td>They see none.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="pair">
+    <div class="sheet">
+      <div class="label">Before any store goes live</div><h3>Launch readiness</h3>
+      <ul class="ready">
+        <li>Every demo runs start to finish on the store's own network at its busiest hour.</li>
+        <li>There is a spare device and a named person who can swap it.</li>
+        <li>The station still teaches something when the connection is down.</li>
+        <li>No customer's information stays on a demo device after a session ends.</li>
+        <li>The store team has run the setup card twice without help.</li>
+        <li>Someone owns the fix when it breaks, and their number is on the fixture card.</li>
+        <li>The online product page says the same thing as the sign.</li>
+      </ul>
+    </div>
+    <div class="sheet">
+      <div class="label">Who owns what</div><h3>The line I would keep</h3>
+      <p>The posting draws this line and I would hold it. The Channel Lead owns the customer-facing experience and the channel marketing strategy. Sales and Sales Operations own commercial terms, revenue targets, forecasting and inventory.</p>
+      <p>That is why the last row of the table above is measured with Analytics and Sales and called by them.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+#steps{order:1}#station{order:2}#card{order:3}#lesson{order:4}#kit{order:5}#tally{order:6}#plan{order:7}#path{order:8}#about{order:9}
+body[data-role="channel"] #plan{order:2}
+body[data-role="channel"] #tally{order:3}
+body[data-role="channel"] #lesson{order:4}
+body[data-role="channel"] #station{order:5}
+body[data-role="channel"] #card{order:6}
+body[data-role="channel"] #kit{order:7}
+.lesson{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:20px;align-items:start}
+.lesson .sheet{padding:22px;display:grid;gap:14px}
+.objective{font-size:19px;line-height:1.45;font-weight:500}
+.mins{display:flex;flex-wrap:wrap;gap:8px}
+.mins button{background:var(--panel);border:1px solid var(--ink);border-radius:3px;padding:9px 12px;font:500 13px/1.1 var(--mono);cursor:pointer}
+.mins button[aria-pressed="true"]{background:var(--tape);color:var(--tape-ink);border-color:var(--tape-ink)}
+.minute{display:grid;gap:10px;min-height:168px;align-content:start}
+.minute dl{margin:0;display:grid;gap:10px}
+.minute dt{font:500 12px/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.minute dd{margin:2px 0 0;font-size:16.5px;line-height:1.45}
+.quiz .q{border-top:1px solid var(--line);padding-top:14px;margin-top:14px}.quiz .q:first-child{border-top:0;padding-top:0;margin-top:0}
+.quiz fieldset{border:0;margin:0;padding:0;display:grid;gap:8px;min-width:0}
+.quiz legend{font-weight:600;padding:0 0 8px;font-size:16.5px;line-height:1.4}
+.quiz label{display:grid;grid-template-columns:22px 1fr;gap:10px;font-size:15.5px;line-height:1.4;cursor:pointer}
+.quiz input{width:18px;height:18px;margin:2px 0 0;accent-color:var(--ink)}
+.quiz .fb{font:400 13px/1.5 var(--mono);color:var(--muted);border-left:4px solid var(--line);padding-left:10px}
+.quiz .fb:empty{display:none}
+.quiz .fb.ok{border-left-color:var(--tape);color:var(--ink)}
+.score{font:500 13px/1.3 var(--mono);letter-spacing:.06em;text-transform:uppercase;border-top:1px solid var(--line);padding-top:12px}
+.kit{margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:1px;border:1px solid var(--ink);border-radius:4px;overflow:hidden;background:var(--line)}
+.kit li{list-style:none;padding:18px;background:var(--panel);display:grid;gap:6px;align-content:start}
+.kit .n{font:700 34px/1 var(--display)}
+.kit .n::after{content:"";display:block;width:34px;height:6px;background:var(--tape);margin-top:6px}
+.kit b{font-weight:600;font-size:17px;line-height:1.3}
+.kit span{font-size:15.5px;line-height:1.45;color:var(--muted)}
+.path{border:1px solid var(--ink);border-radius:4px;background:var(--panel);overflow:hidden}
+.axis,.row{display:grid;grid-template-columns:minmax(200px,300px) minmax(0,1fr);gap:16px;align-items:center;padding:9px 16px}
+.row{border-top:1px solid var(--line)}
+.yrs,.trk{position:relative;height:22px}
+.yrs span{position:absolute;top:5px;font:500 11px/1 var(--mono);color:var(--muted);transform:translateX(-50%)}
+.yrs span:first-child{transform:none}.yrs span:last-child{transform:translateX(-100%)}
+.who2 b{display:block;font-weight:600;font-size:16px;line-height:1.3}
+.who2 span{font:400 12.5px/1.4 var(--mono);color:var(--muted)}
+.trk{border-left:1px solid var(--line);border-right:1px solid var(--line)}
+.bar{position:absolute;top:3px;height:16px;border-radius:2px;left:calc((var(--s) - 2003) / 24 * 100%);width:calc((var(--e) - var(--s)) / 24 * 100%);background:var(--ink)}
+.bar.retail{background:var(--tape);box-shadow:inset 0 0 0 1px var(--tape-ink)}
+.bar.ai{background:var(--blue)}
+.dot{position:absolute;top:5px;width:12px;height:12px;transform:translateX(-50%) rotate(45deg);left:calc((var(--s) - 2003) / 24 * 100%);background:var(--ink)}
+.legend{display:flex;flex-wrap:wrap;gap:8px 20px;font:500 12px/1.3 var(--mono);color:var(--muted);margin-top:12px}
+.legend i{display:inline-block;width:14px;height:10px;margin-right:6px;border-radius:2px;background:var(--ink)}
+.legend i.retail{background:var(--tape);box-shadow:inset 0 0 0 1px var(--tape-ink)}.legend i.ai{background:var(--blue)}
+.legend i.deg{width:9px;height:9px;transform:rotate(45deg);background:var(--ink);border-radius:0}
+@media (max-width:820px){.lesson{grid-template-columns:1fr}.kit{grid-template-columns:1fr}}
+@media (max-width:700px){.axis{display:none}.row{grid-template-columns:1fr;gap:6px}}
+</style>
+<section id="lesson">
+  <div class="head">
+    <div class="label">Tool · teaches the person beside the station · Store teams</div>
+    <h2>The five-minute associate lesson</h2>
+    <p>A station only works if the associate next to it can run the demo. My master's degree is in Instructional Technology, and this is the lesson I would print on the back of the setup card: one objective, one practice run, one check. Step through the five minutes, then try the check.</p>
+  </div>
+  <div class="lesson">
+    <div class="sheet">
+      <div class="label">Objective</div>
+      <p class="objective">After five minutes, an associate can start the demo, say the one-sentence claim, and put the product in a customer's hands.</p>
+      <div class="mins" role="group" aria-label="Minutes of the lesson">
+        <button type="button" data-min="0" aria-pressed="true">Minute 1</button>
+        <button type="button" data-min="1" aria-pressed="false">Minute 2</button>
+        <button type="button" data-min="2" aria-pressed="false">Minute 3</button>
+        <button type="button" data-min="3" aria-pressed="false">Minute 4</button>
+        <button type="button" data-min="4" aria-pressed="false">Minute 5</button>
+      </div>
+      <div class="minute" id="minute" aria-live="polite"></div>
+    </div>
+    <div class="sheet quiz">
+      <div class="label">Check · three questions</div>
+      <div id="quiz"></div>
+      <div class="score" id="quiz-score" aria-live="polite">0 of 3 answered</div>
+    </div>
+  </div>
+  <p class="fine">The claim card is a placeholder. The real one-sentence claim and the approved facts would come from the product and legal teams.</p>
+</section>
+
+<section id="kit">
+  <div class="head">
+    <div class="label">Rule · gets the station from the truck to the floor · Production and Operations</div>
+    <h2>The back-door test</h2>
+    <p>Every display arrives as a box at a back door. For six years at UPS I was the one carrying boxes through those doors. The person who signs for the box was not in the launch briefing and may have ten minutes. A fixture kit passes the test if that person can build the station without making a call.</p>
+  </div>
+  <ol class="kit">
+    <li><div class="n">1</div><b>One station, one box</b><span>Everything for a station ships together. No part arrives on a different day.</span></li>
+    <li><div class="n">2</div><b>An open-me-first card on top</b><span>The first thing under the lid is one page: a photo of the finished station and the steps to build it.</span></li>
+    <li><div class="n">3</div><b>Parts bagged in build order</b><span>Bag 1 is used first. The labels on the bags match the words on the card.</span></li>
+    <li><div class="n">4</div><b>No tool that is not in the box</b><span>If a step needs a tool, the tool is in the bag for that step.</span></li>
+    <li><div class="n">5</div><b>One picture of done</b><span>The associate holds the photo next to the station and knows whether it is right.</span></li>
+    <li><div class="n">6</div><b>A way back</b><span>A return label and one phone number for a damaged or missing part, printed on the card.</span></li>
+  </ol>
+  <p class="fine">These six rules are my proposal. The real kit spec belongs to Production and Operations, and to the retail partner's receiving rules.</p>
+</section>
+
+<section id="path">
+  <div class="head">
+    <div class="label">Background · 2003 to now</div>
+    <h2>Since 2003, on both sides of the counter</h2>
+    <p>I have been the dispatcher on the phone, the trainer, the store owner, the carrier at the back door and the builder at the keyboard. These roles use all of it.</p>
+  </div>
+  <div class="path">
+    <div class="axis"><div class="label">Role</div><div class="yrs"><span style="left:0">2003</span><span style="left:16.667%">2007</span><span style="left:33.333%">2011</span><span style="left:50%">2015</span><span style="left:66.667%">2019</span><span style="left:83.333%">2023</span><span style="left:100%">2027</span></div></div>
+    <div class="row"><div class="who2"><b>AAA Auto Club South</b><span>Dispatcher · 2003 – 2005 · kept stranded customers informed</span></div><div class="trk"><div class="bar" style="--s:2003.7;--e:2005.4"></div></div></div>
+    <div class="row"><div class="who2"><b>S&amp;S Sweeping</b><span>Driver and trainer · 2005 – 2009 · trained new employees</span></div><div class="trk"><div class="bar" style="--s:2005.5;--e:2009"></div></div></div>
+    <div class="row"><div class="who2"><b>Peru State College</b><span>B.S., Computer Management Information Systems · 2014 · 4.0 GPA</span></div><div class="trk"><div class="dot" style="--s:2014.4"></div></div></div>
+    <div class="row"><div class="who2"><b>Fashion Forward</b><span>Co-founder and owner-operator · 2015 – 2017 · my own store</span></div><div class="trk"><div class="bar retail" style="--s:2015;--e:2017.7"></div></div></div>
+    <div class="row"><div class="who2"><b>JAB Property Investments</b><span>Managing Member · 2015 – 2017 · licensing, billing, hiring</span></div><div class="trk"><div class="bar" style="--s:2015;--e:2017.5"></div></div></div>
+    <div class="row"><div class="who2"><b>Fort Hays State University</b><span>M.S., Instructional Technology · 2016 · 4.0 GPA</span></div><div class="trk"><div class="dot" style="--s:2016.4"></div></div></div>
+    <div class="row"><div class="who2"><b>U.S. Postal Service</b><span>Rural Carrier Associate · 2017 – 2019</span></div><div class="trk"><div class="bar" style="--s:2017.8;--e:2019.4"></div></div></div>
+    <div class="row"><div class="who2"><b>CN (Wisconsin Central)</b><span>Freight Conductor · 2019 – 2022 · checks before anything rolls</span></div><div class="trk"><div class="bar" style="--s:2019.4;--e:2022"></div></div></div>
+    <div class="row"><div class="who2"><b>UPS</b><span>Package Car Driver · 2020 – 2026 · business customers, tight windows</span></div><div class="trk"><div class="bar" style="--s:2020.7;--e:2026.8"></div></div></div>
+    <div class="row"><div class="who2"><b>Building with AI</b><span>Independent · November 30, 2022 to now</span></div><div class="trk"><div class="bar ai" style="--s:2022.9;--e:2027"></div></div></div>
+  </div>
+  <div class="legend"><span><i class="retail"></i>Retail I owned</span><span><i></i>Customers, training and field work</span><span><i class="ai"></i>AI building</span><span><i class="deg"></i>Degree</span></div>
+</section>
+
+<style>
+.about{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:20px;align-items:start}
+.about .sheet{padding:22px;display:grid;gap:12px}
+.facts{margin:0;padding:0;display:grid;gap:0}
+.facts li{list-style:none;padding:12px 0;border-top:1px solid var(--line);display:grid;gap:2px}
+.facts li:first-child{border-top:0;padding-top:0}
+.facts b{font-weight:600}
+.facts span{font-size:15.5px;line-height:1.45;color:var(--muted)}
+.contact{display:flex;flex-wrap:wrap;gap:10px 22px;font:500 14px/1.4 var(--mono)}
+footer{border-top:1px solid var(--line);padding:28px 0 48px}
+footer .wrap{display:grid;gap:14px}
+@media (max-width:820px){.about{grid-template-columns:1fr}}
+</style>
+<section id="about">
+  <div class="head">
+    <div class="label">Where this comes from</div>
+    <h2>I built a store before I built with AI</h2>
+  </div>
+  <div class="about">
+    <div class="sheet">
+      <div class="label">Fashion Forward · January 2015 to September 2017</div>
+      <h3>An independent clothing store, from idea to open doors</h3>
+      <p>My wife and I founded Fashion Forward and ran it ourselves. We set up the space and the sales floor, built the merchandise displays and did the purchasing, and I built the computer system and software for inventory and pricing. We supervised a handful of employees and worked most shifts.</p>
+      <p>Working the floor I had laid out taught me the thing this page is built on. You find out what a display does by standing next to it and watching what customers notice, pick up and walk past.</p>
+      <p class="note">My retail experience is one store that I owned. I have not run retail for a global brand or managed partner programs across many stores. This page is how I would start.</p>
+    </div>
+    <div class="sheet">
+      <ul class="facts">
+        <li><b>M.S., Instructional Technology</b><span>Fort Hays State University, 2016. 4.0 GPA, summa cum laude. The five steps and the setup card are how I apply this training.</span></li>
+        <li><b>B.S., Computer Management Information Systems</b><span>Peru State College, 2014. 4.0 GPA, summa cum laude.</span></li>
+        <li><b>Nine years in field operations</b><span>Postal Service, Canadian National Railroad and UPS. Daily inspections, written procedures and customers at every stop.</span></li>
+        <li><b>Building with AI since November 30, 2022</b><span>The day ChatGPT opened to the public. Software, Python automation, 3D-printed parts and The Pomlings, a children's teaching series. I can explain what an AI device is doing in plain words.</span></li>
+        <li><b>Physical prototyping</b><span>A modular LED panel system, and custom parts designed in CAD and refined through repeated 3D-printed fit tests.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="who">Joseph Bulliner · Ladysmith, Wisconsin</div>
+    <div class="contact">
+      <a href="mailto:jobs@crosslayer.dev">jobs@crosslayer.dev</a>
+      <a href="https://www.linkedin.com/in/jbulliner82">linkedin.com/in/jbulliner82</a>
+      <a href="https://jbulliner82.github.io/">jbulliner82.github.io</a>
+      <a href="https://github.com/jbulliner82">github.com/jbulliner82</a>
+    </div>
+    <p class="fine" style="margin:0">An independent work sample. Not affiliated with or endorsed by OpenAI. Every layout, checklist and plan here is my own proposal.</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+  var EXAMPLE = [120, 38, 21, 9, 7, 3];
+  var state = { fp: 'table', tab: 'open', ticks: {}, tally: EXAMPLE.slice(), example: true };
+  var $ = function (id) { return document.getElementById(id); };
+  var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+
+  /* ---------- role view ---------- */
+  var ROLE = {
+    merchant: { label: 'Prepared for the Visual Merchant, Hardware role',
+      lede: 'Nobody has shopped for an AI device before, so the store has to teach it. This page holds six working tools that show how I would do that: a demo-station standard that adapts to the footprint, a setup card and a five-minute lesson written for store teams, a back-door test for the fixture kit, a store-walk tally, and a plan for the first 90 days.' },
+    channel: { label: 'Prepared for the Channel Lead, Hardware role',
+      lede: 'Nobody has shopped for an AI device before, so the store has to teach it. This page holds six working tools that show how I would build that: a 90-day plan with decision rules, a store-walk tally for measuring what customers do, a five-minute lesson for partner store teams, a demo-station standard for owned and partner retail, a setup card, and a back-door test for the fixture kit.' }
+  };
+  function applyRole() {
+    var r = location.hash === '#channel' ? 'channel' : 'merchant';
+    document.body.dataset.role = r;
+    $('hero-role').textContent = ROLE[r].label;
+    $('hero-lede').textContent = ROLE[r].lede;
+    $('view-merchant').setAttribute('aria-current', r === 'merchant' ? 'true' : 'false');
+    $('view-channel').setAttribute('aria-current', r === 'channel' ? 'true' : 'false');
+  }
+
+  /* ---------- demo station ---------- */
+  /* All sizes in inches from the fixture's back-left corner. t = element centre for the callout leader. */
+  var FP = {
+    table: { name: 'Owned space · 8 ft table', w: 96, d: 30, callX: [0.05, 0.24, 0.42, 0.62, 0.90],
+      rects: [[4, 1.5, 14, 3.5], [6, 10, 18, 12], [47, 22.5, 18, 5], [80, 9, 12, 12]],
+      devices: [[40, 13], [56, 13], [72, 13]], r: 4,
+      t: [[8, 3.2], [20, 16], [40, 13], [56, 25], [86, 15]],
+      legend: ['Headline sign at the left end, the first thing read from the aisle.',
+        'Story card: one sentence on what it does and one everyday use.',
+        'Three devices, each set to a different everyday use. The yellow ring marks where to start.',
+        'What Just Happened card: says in plain words what the device did.',
+        'Next-step card: the price, where to buy and how to learn more.'],
+      flex: ['Three devices, so three people can try at once.', 'A seated position at one end of the table.', 'An associate is present, so the story card can be short.', 'Room for a full next-step card and take-away.'],
+      spec: [['Fixture', '96 × 30 in'], ['Devices', '3'], ['Staffing', 'Staffed'], ['Story carried by', 'Associate and card']] },
+    endcap: { name: 'Partner endcap · 4 ft', w: 48, d: 18, callX: [-0.1, 0.2, 0.5, 0.8, 1.1],
+      rects: [[2, 1, 44, 3], [3, 6, 11, 9], [18, 14, 18, 3], [39, 6, 7, 9]],
+      devices: [[22, 9.5], [32, 9.5]], r: 3.2,
+      t: [[10, 2.5], [8.5, 10.5], [22, 9.5], [27, 15.5], [42.5, 10.5]],
+      legend: ['Headline sign across the top, turned to face the main aisle.',
+        'Story card. It does the associate\'s job, because an endcap is unstaffed for most of the day.',
+        'Two devices. The yellow ring marks where to start.',
+        'What Just Happened strip along the front edge.',
+        'Shelf tag that points to the stock and the price.'],
+      flex: ['Two devices in place of three.', 'The headline sign turns to face the main aisle.', 'The story card carries more, because nobody is there to explain.', 'The next step becomes a shelf tag pointing to stock.'],
+      spec: [['Fixture', '48 × 18 in'], ['Devices', '2'], ['Staffing', 'Mostly unstaffed'], ['Story carried by', 'Card']] },
+    bay: { name: 'Partner shelf bay · 2 ft', w: 24, d: 12, callX: [-0.9, -0.2, 0.5, 1.2, 1.9],
+      rects: [[1, 0.8, 22, 3.2], null, [3, 9.6, 8, 1.8], [13, 9.6, 8, 1.8]],
+      devices: [[12, 6.6]], r: 2.4,
+      t: [[5, 2.4], [19, 2.4], [12, 6.6], [7, 10.5], [17, 10.5]],
+      legend: ['Headline, on the one sign the bay has room for.',
+        'The story shares that sign: one line on what the product does for you.',
+        'One device with one prompted first try. The yellow ring marks it.',
+        'What Just Happened line, printed on the card under the device.',
+        'Price strip with a code to scan for more.'],
+      flex: ['One device.', 'The headline and the story merge into a single sign.', 'The first try is one prompted action, with no choices.', 'The next step shrinks to a price strip and a code to scan.'],
+      spec: [['Fixture', '24 × 12 in'], ['Devices', '1'], ['Staffing', 'Unstaffed'], ['Story carried by', 'One sign']] }
+  };
+  function drawStation() {
+    var f = FP[state.fp], k = 4, cx = 340, y0 = 100, W = f.w * k, D = f.d * k, x0 = cx - W / 2, aisleY = 420;
+    var px = function (x) { return x0 + x * k; }, py = function (y) { return y0 + y * k; };
+    var s = '<title id="plan-title">Top-down plan of the demo station: ' + esc(f.name) + '</title>';
+    s += '<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--blue)"/></marker></defs>';
+    /* width dimension */
+    s += '<g stroke="var(--blue)" stroke-width="1.2" fill="none"><line x1="' + x0 + '" y1="22" x2="' + (x0 + W) + '" y2="22" marker-start="url(#ar)" marker-end="url(#ar)"/><line x1="' + x0 + '" y1="14" x2="' + x0 + '" y2="30"/><line x1="' + (x0 + W) + '" y1="14" x2="' + (x0 + W) + '" y2="30"/></g>';
+    s += '<text x="' + cx + '" y="14" text-anchor="middle" font-family="var(--mono)" font-size="15" fill="var(--blue)">' + f.w + ' in</text>';
+    /* clear floor space in front of the start device */
+    var sx = px(f.devices[0][0]), cfw = 30 * k, cfh = 48 * k, cfy = y0 + D;
+    s += '<rect x="' + (sx - cfw / 2) + '" y="' + cfy + '" width="' + cfw + '" height="' + cfh + '" fill="none" stroke="var(--blue)" stroke-width="1.4" stroke-dasharray="6 5"/>';
+    s += '<text x="' + sx + '" y="' + (cfy + cfh / 2 - 6) + '" text-anchor="middle" font-family="var(--mono)" font-size="14" fill="var(--blue)">30 × 48 in</text>';
+    s += '<text x="' + sx + '" y="' + (cfy + cfh / 2 + 12) + '" text-anchor="middle" font-family="var(--mono)" font-size="14" fill="var(--blue)">clear floor</text>';
+    /* aisle */
+    s += '<line x1="20" y1="' + aisleY + '" x2="660" y2="' + aisleY + '" stroke="var(--line)" stroke-width="1.5"/>';
+    s += '<line x1="28" y1="' + (aisleY + 22) + '" x2="652" y2="' + (aisleY + 22) + '" stroke="var(--muted)" stroke-width="1.2" marker-end="url(#ar)" stroke-dasharray="2 6"/>';
+    s += '<text x="28" y="' + (aisleY + 44) + '" font-family="var(--mono)" font-size="14" fill="var(--muted)">MAIN AISLE · 36 IN CLEAR ROUTE</text>';
+    /* sightline from the aisle to the headline sign */
+    s += '<line x1="46" y1="' + (aisleY - 6) + '" x2="' + px(f.t[0][0]) + '" y2="' + py(f.t[0][1]) + '" stroke="var(--muted)" stroke-width="1" stroke-dasharray="3 5"/>';
+    s += '<text x="30" y="' + (aisleY - 14) + '" font-family="var(--mono)" font-size="13" fill="var(--muted)">first read</text>';
+    /* fixture */
+    s += '<rect x="' + x0 + '" y="' + y0 + '" width="' + W + '" height="' + D + '" fill="var(--panel)" stroke="var(--ink)" stroke-width="2"/>';
+    f.rects.forEach(function (r) { if (r) s += '<rect x="' + px(r[0]) + '" y="' + py(r[1]) + '" width="' + r[2] * k + '" height="' + r[3] * k + '" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.2"/>'; });
+    f.devices.forEach(function (d, i) {
+      if (i === 0) s += '<circle cx="' + px(d[0]) + '" cy="' + py(d[1]) + '" r="' + (f.r * k + 6) + '" fill="none" stroke="var(--tape)" stroke-width="5"/>';
+      s += '<circle cx="' + px(d[0]) + '" cy="' + py(d[1]) + '" r="' + f.r * k + '" fill="var(--ink)"/>';
+    });
+    /* numbered callouts */
+    f.t.forEach(function (t, i) {
+      var mx = x0 + f.callX[i] * W, my = 62;
+      s += '<line x1="' + mx + '" y1="' + (my + 13) + '" x2="' + px(t[0]) + '" y2="' + py(t[1]) + '" stroke="var(--ink)" stroke-width="1"/>';
+      s += '<circle cx="' + px(t[0]) + '" cy="' + py(t[1]) + '" r="2.5" fill="' + (i === 2 ? 'var(--tape)' : 'var(--ink)') + '"/>';
+      s += '<circle cx="' + mx + '" cy="' + my + '" r="13" fill="var(--ink)"/><text x="' + mx + '" y="' + (my + 5) + '" text-anchor="middle" font-family="var(--mono)" font-size="14" fill="var(--paper)">' + (i + 1) + '</text>';
+    });
+    $('plan-svg').innerHTML = s;
+    $('fp-name').textContent = f.name;
+    $('legend').innerHTML = f.legend.map(function (t, i) { return '<li><span class="dot">' + (i + 1) + '</span><span>' + esc(t) + '</span></li>'; }).join('');
+    $('flex').innerHTML = f.flex.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('');
+    $('spec').innerHTML = f.spec.map(function (p) { return '<div><span class="label">' + esc(p[0]) + '</span><b>' + esc(p[1]) + '</b></div>'; }).join('');
+    document.querySelectorAll('[data-fp]').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.fp === state.fp ? 'true' : 'false'); });
+  }
+
+  /* ---------- setup and reset card ---------- */
+  var CARD = {
+    open: ['Power on every device and wait for the ready screen.',
+      'Run the first try yourself on each device. If you get the result, it is ready.',
+      'Wipe every screen and surface. No fingerprints, no dust.',
+      'Check the yellow start marker is on the first device and faces the aisle.',
+      'Check every sign is straight, clean and the current version. The code is in the bottom right corner.',
+      'Clear the floor in front of the station. Nothing parked in the marked box.'],
+    hour: ['Return every device to its start screen.',
+      'Put anything that moved back on its mark.',
+      'Wipe screens and surfaces if they need it.',
+      'Restock the next-step cards.'],
+    close: ['Sign out of anything a customer signed into and clear the session.',
+      'Power down or dock each device as the fixture card shows.',
+      'Check every device is tethered or locked.',
+      'Write down anything that failed today and how many times.']
+  };
+  function drawCard() {
+    var items = CARD[state.tab], done = 0;
+    $('checks').innerHTML = items.map(function (t, i) {
+      var id = 'ck-' + state.tab + '-' + i, on = !!state.ticks[id];
+      if (on) done++;
+      return '<li><label for="' + id + '"><input type="checkbox" id="' + id + '"' + (on ? ' checked' : '') + '><span>' + esc(t) + '</span></label></li>';
+    }).join('');
+    $('tick-count').textContent = done + ' of ' + items.length;
+    document.querySelectorAll('[data-tab]').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.tab === state.tab ? 'true' : 'false'); });
+  }
+
+  /* ---------- store-walk tally ---------- */
+  var STAGES = [['Walked past', 'Everyone who passes within sight of the station.'],
+    ['Noticed it', 'Slowed down or turned to look.'],
+    ['Understood it', 'Read the card or asked a question.'],
+    ['Tried it', 'Touched or spoke to a device.'],
+    ['Got a result', 'The device did what they asked.'],
+    ['Took a next step', 'Picked up a card, scanned the code or asked to buy.']];
+  var DIAG = [['Most people never stop', 'Fix the first read before anything else: the height of the headline sign, the sightline from the main aisle and the lighting. Leave the demo alone until this number moves.'],
+    ['People stop but do not engage', 'The headline is not telling them what the product does for them. Rewrite that one sentence and test two versions side by side.'],
+    ['They understand it but do not touch it', 'The start is not obvious, or it feels risky. Check the yellow start marker, the first prompt, and whether an idle device looks ready or looks broken.'],
+    ['They try it and it does not work for them', 'This is a reliability or instruction problem. Check store noise, the connection, and whether the first try asks too open a question.'],
+    ['The demo works and then nothing happens', 'The next step is missing or too far away. Put the price, the stock location and a take-away within reach of the device.']];
+  function drawTally() {
+    var t = state.tally, base = t[0] || 0, leak = -1, low = 2;
+    for (var i = 0; i < 5; i++) { if (t[i] > 0) { var c = t[i + 1] / t[i]; if (c < low) { low = c; leak = i + 1; } } }
+    $('rows').innerHTML = STAGES.map(function (st, i) {
+      var pct = base ? Math.round(t[i] / base * 100) : 0, max = i === 0 ? 9999 : t[i - 1];
+      return '<div class="row' + (i === leak ? ' leak' : '') + '"><div class="nm"><b>' + st[0] + '</b><small>' + st[1] + '</small></div>' +
+        '<div class="step"><button type="button" data-i="' + i + '" data-d="-1" id="tl-m' + i + '" aria-label="One fewer: ' + st[0] + '"' + (t[i] <= 0 ? ' disabled' : '') + '>−</button>' +
+        '<output id="tl-o' + i + '" aria-label="' + st[0] + ' count">' + t[i] + '</output>' +
+        '<button type="button" data-i="' + i + '" data-d="1" id="tl-p' + i + '" aria-label="One more: ' + st[0] + '"' + (t[i] >= max ? ' disabled' : '') + '>+</button></div>' +
+        '<div class="track"><div class="fill" style="width:' + pct + '%"></div></div><div class="pct">' + pct + '%</div></div>';
+    }).join('');
+    if (!base) { $('diag-title').textContent = 'Start counting'; $('diag-text').textContent = 'Add everyone who walks past first, then count each step they reach.'; }
+    else if (leak < 0 || low >= 1) { $('diag-title').textContent = 'No drop yet'; $('diag-text').textContent = 'Keep counting. The weak step shows up once people start leaving.'; }
+    else { $('diag-title').textContent = DIAG[leak - 1][0]; $('diag-text').textContent = 'Only ' + Math.round(low * 100) + '% of the people who ' + STAGES[leak - 1][0].toLowerCase() + ' ' + STAGES[leak][0].toLowerCase() + '. ' + DIAG[leak - 1][1]; }
+    $('example-pill').style.visibility = state.example ? 'visible' : 'hidden';
+  }
+  function bump(i, d) {
+    var t = state.tally, v = t[i] + d;
+    if (v < 0 || (i > 0 && v > t[i - 1])) return;
+    t[i] = v;
+    for (var j = i + 1; j < t.length; j++) if (t[j] > t[j - 1]) t[j] = t[j - 1];
+    state.example = false; drawTally();
+    var again = $(d > 0 ? 'tl-p' + i : 'tl-m' + i); if (again && !again.disabled) again.focus();
+  }
+
+  /* ---------- wiring ---------- */
+  function start(saved) {
+    if (saved && typeof saved === 'object') {
+      if (FP[saved.fp]) state.fp = saved.fp;
+      if (CARD[saved.tab]) state.tab = saved.tab;
+      if (saved.ticks && typeof saved.ticks === 'object') state.ticks = saved.ticks;
+      if (Array.isArray(saved.tally) && saved.tally.length === 6) { state.tally = saved.tally.map(function (n) { return Math.max(0, n | 0); }); state.example = !!saved.example; }
+    }
+    applyRole(); drawStation(); drawCard(); drawTally();
+  }
+  window.addEventListener('hashchange', applyRole);
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.fp) { state.fp = b.dataset.fp; drawStation(); }
+    else if (b.dataset.tab) { state.tab = b.dataset.tab; drawCard(); }
+    else if (b.dataset.i) { bump(+b.dataset.i, +b.dataset.d); }
+    else if (b.id === 'tally-example') { state.tally = EXAMPLE.slice(); state.example = true; drawTally(); }
+    else if (b.id === 'tally-reset') { state.tally = [0, 0, 0, 0, 0, 0]; state.example = false; drawTally(); }
+  });
+  document.addEventListener('change', function (e) {
+    if (e.target.type === 'checkbox' && e.target.id.indexOf('ck-') === 0) { state.ticks[e.target.id] = e.target.checked; drawCard(); var el = $(e.target.id); if (el) el.focus(); }
+  });
+  start({});
+})();
+</script>
+<script>
+(function () {
+  'use strict';
+  var MIN = [
+    { t: 'See it work', d: 'Watch one full demo, from the reset state to the result. Say nothing.', w: 'People copy what they have seen done. The first minute is the picture of done.' },
+    { t: 'Say the sentence', d: 'Read the one-sentence claim from the claim card out loud, twice.', w: 'If a fact is not on the claim card, it is not said at the station.' },
+    { t: 'Run it yourself', d: 'Start from the reset state and reach the result without help.', w: 'Doing it once is worth more than hearing it five times.' },
+    { t: 'Hand it over', d: 'Practice the hand-off. Put the product in the customer\u2019s hands, then stop talking while they try.', w: 'Step three of the display is Try. The customer has to do it, not watch it.' },
+    { t: 'Know the three answers', d: 'What to do when the demo fails, what to say when a question is not on the claim card, and where the customer goes next.', w: 'These are the three moments where a station loses people.' }
+  ];
+  var QUIZ = [
+    { q: 'A customer asks something that is not on the claim card.', a: ['Give your best guess so they stay interested.', 'Say you do not want to guess, and show where the answer is.', 'Change the subject back to the demo.'], c: 1, f: 'A guess becomes a product claim the moment a customer hears it.' },
+    { q: 'The demo freezes while a customer is watching.', a: ['Keep trying while they wait.', 'Ask them to come back later.', 'Reset from the card and say it takes a minute.'], c: 2, f: 'The reset card exists for this moment. A calm reset costs less than a long silence.' },
+    { q: 'When does the associate stop talking?', a: ['When the product is in the customer\u2019s hands.', 'Never. Silence loses the sale.', 'After the price comes up.'], c: 0, f: 'People learn a new product by doing one small thing themselves.' }
+  ];
+  var cur = 0, picks = [null, null, null];
+  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
+  function drawMinute() {
+    var m = MIN[cur], el = document.getElementById('minute');
+    if (!el) return;
+    el.innerHTML = '<h3>Minute ' + (cur + 1) + ' \u00b7 ' + esc(m.t) + '</h3><dl><div><dt>Do</dt><dd>' + esc(m.d) + '</dd></div><div><dt>Why</dt><dd>' + esc(m.w) + '</dd></div></dl>';
+    document.querySelectorAll('[data-min]').forEach(function (b) { b.setAttribute('aria-pressed', +b.dataset.min === cur ? 'true' : 'false'); });
+  }
+  function drawQuiz() {
+    var el = document.getElementById('quiz');
+    if (!el) return;
+    el.innerHTML = QUIZ.map(function (q, i) {
+      return '<div class="q"><fieldset><legend>' + (i + 1) + '. ' + esc(q.q) + '</legend>' + q.a.map(function (a, j) {
+        return '<label><input type="radio" name="quiz-' + i + '" value="' + j + '"><span>' + esc(a) + '</span></label>';
+      }).join('') + '<div class="fb" id="quiz-fb-' + i + '"></div></fieldset></div>';
+    }).join('');
+  }
+  function score() {
+    var done = 0, right = 0;
+    picks.forEach(function (p, i) { if (p !== null) { done++; if (p === QUIZ[i].c) right++; } });
+    var el = document.getElementById('quiz-score');
+    if (el) el.textContent = done < 3 ? done + ' of 3 answered' : right + ' of 3 right';
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('[data-min]') : null;
+    if (b) { cur = +b.dataset.min; drawMinute(); }
+  });
+  document.addEventListener('change', function (e) {
+    var t = e.target;
+    if (!t || t.type !== 'radio' || t.name.indexOf('quiz-') !== 0) return;
+    var i = +t.name.slice(5), j = +t.value, q = QUIZ[i], fb = document.getElementById('quiz-fb-' + i);
+    picks[i] = j;
+    if (fb) { fb.className = 'fb' + (j === q.c ? ' ok' : ''); fb.textContent = (j === q.c ? 'Right. ' : 'Not this one. ') + q.f; }
+    score();
+  });
+  drawMinute(); drawQuiz(); score();
+})();
+</script>
+</body>
+</html>
